@@ -82,7 +82,7 @@
   .badge .dot::after{content:''; position:absolute; inset:-4px; border-radius:50%; border:1.5px solid var(--accent); animation:pulse 1.8s ease-out infinite;}
   @keyframes pulse{0%{transform:scale(0.6); opacity:0.9;} 100%{transform:scale(1.9); opacity:0;}}
 
-  .hero h1{font-family:var(--display); font-weight:700; font-size:clamp(36px,5vw,54px); line-height:1.08; margin:0 0 10px; letter-spacing:-0.01em;}
+  .hero h1{font-family:var(--display); font-weight:700; font-size:clamp(36px,5vw,54px); line-height:1.08; margin:0 0 10px; letter-spacing:-0.01em; text-wrap:balance;}
   .hero h1 .accent{
     color:var(--accent);
     background:linear-gradient(120deg, var(--accent) 15%, var(--accent-deep) 85%);
@@ -134,7 +134,7 @@
   .sec-head-top{display:flex; align-items:center; gap:14px;}
   .sec-icon{width:38px; height:38px; border-radius:10px; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
   .sec-icon svg{width:19px; height:19px;}
-  .sec-head h2{font-family:var(--display); font-size:clamp(24px,3vw,30px); margin:0; font-weight:600;}
+  .sec-head h2{font-family:var(--display); font-size:clamp(24px,3vw,30px); margin:0; font-weight:600; text-wrap:balance;}
   .sec-head p{color:var(--muted); font-size:15px; margin:10px 0 0 52px;}
 
   .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
@@ -148,6 +148,8 @@
   .skill-list.in .skill-row:nth-child(3), .timeline.in .entry:nth-child(3), .case-list.in .case-card:nth-child(3){transition-delay:.23s;}
   .skill-list.in .skill-row:nth-child(4){transition-delay:.32s;}
   .skill-list.in .skill-row:nth-child(5){transition-delay:.41s;}
+  .skill-list.in .skill-row:nth-child(6){transition-delay:.5s;}
+  .skill-list.in .skill-row:nth-child(7){transition-delay:.59s;}
 
   /* about */
   .about-text{color:var(--muted); font-size:16.5px; max-width:70ch;}
@@ -184,6 +186,7 @@
   .case-card{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px 30px; transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;}
   .case-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:4px; border-radius:14px 0 0 14px; background:linear-gradient(180deg, var(--accent), var(--accent-deep));}
   .case-card:hover{transform:translateY(-4px); border-color:#cfccc2; box-shadow:0 24px 44px -26px rgba(20,25,20,0.28);}
+  [data-theme="dark"] .case-card:hover{border-color:#3a3e44;}
   .case-cat{display:inline-block; font-size:12.5px; font-weight:600; color:var(--accent-deep); background:var(--accent-soft); padding:4px 11px; border-radius:999px; margin-bottom:12px;}
   .case-card h3{font-family:var(--display); font-size:20px; margin:0 0 10px; font-weight:600;}
   .case-card p.desc{margin:0 0 14px; color:var(--muted); font-size:15px; max-width:72ch;}
@@ -246,13 +249,13 @@
           <div class="mini-term-bar"><span></span><span></span><span></span></div>
           <div class="mini-term-body"><span class="punc">const</span> <span class="prop">hitha</span> <span class="punc">=</span> <span class="punc">{</span>
   <span class="key">role</span><span class="punc">:</span> <span class="str">"Backend Developer"</span><span class="punc">,</span>
-  <span class="key">stack</span><span class="punc">:</span> <span class="punc">[</span><span class="str">"Java"</span><span class="punc">,</span> <span class="str">"Spring Boot"</span><span class="punc">,</span> <span class="str">"SQL"</span><span class="punc">,</span> <span class="str">"REST"</span><span class="punc">]</span><span class="punc">,</span>
+  <span class="key">stack</span><span class="punc">:</span> <span class="punc">[</span><span class="str">"Java"</span><span class="punc">,</span> <span class="str">"Python"</span><span class="punc">,</span> <span class="str">"Spring Boot"</span><span class="punc">,</span> <span class="str">"SQL"</span><span class="punc">,</span> <span class="str">"GenAI"</span><span class="punc">]</span><span class="punc">,</span>
   <span class="key">status</span><span class="punc">:</span> <span class="str">"open_to_work"</span>
 <span class="punc">};</span><span class="mini-cursor"></span></div>
         </div>
-        <p class="pitch">Full-stack engineer with hands-on experience in Java, Spring Boot, React and SQL — built through three internships spanning backend engineering and data analytics. I care about clean APIs, fast queries, and shipping things that actually work.</p>
+        <p class="pitch">Full-stack engineer with hands-on experience in Java, Python, Spring Boot, React and SQL — built through three internships and training programs spanning backend engineering, GenAI-integrated applications, and data analytics. I care about clean APIs, fast queries, and shipping things that actually work.</p>
         <div class="stat-row">
-          <div><div class="num" data-target="3">0</div><div class="label">Internships</div></div>
+          <div><div class="num" data-target="3">0</div><div class="label">Internships &amp; Training Programs</div></div>
           <div><div class="num" data-target="3">0</div><div class="label">Featured Projects</div></div>
           <div><div class="num" data-target="25" data-suffix="+">0</div><div class="label">Tools &amp; Technologies</div></div>
         </div>
@@ -274,7 +277,7 @@
         </div>
       </div>
       <p class="about-text reveal">
-        I'm a full stack engineer who leans backend — most comfortable in <strong>Java and Spring Boot</strong>, but equally at home optimizing a slow SQL query, wiring up a React front end, or building a Power BI dashboard when the problem calls for it. Across three internships I've worked on GenAI-integrated full-stack apps, an automated billing tool, and 10,000+ row data analyses that fed real stakeholder decisions.
+        I'm a full stack engineer who leans backend — most comfortable in <strong>Java, Python and Spring Boot</strong>, but equally at home optimizing a slow SQL query, integrating an LLM into a production API, wiring up a React front end, or building a Power BI dashboard when the problem calls for it. Across three internships and training programs I've worked on GenAI-integrated full-stack applications, an automated billing tool, a natural-language-to-SQL backend service, and 10,000+ row data analyses that fed real stakeholder decisions.
         <br><br>
         I graduated in May 2026 and I'm immediately available for full-time Software Development Engineer / Backend Developer roles.
       </p>
@@ -297,7 +300,11 @@
         </div>
         <div class="skill-row">
           <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="0.6" fill="currentColor" stroke="none"/><circle cx="7" cy="17" r="0.6" fill="currentColor" stroke="none"/></svg></span>
-          <span class="skill-text"><span class="label">Backend:</span><span class="values">Node.js, Spring Boot, ASP.NET, REST APIs, JWT Authentication, Role-Based Access Control, WebSocket/STOMP</span></span>
+          <span class="skill-text"><span class="label">Backend:</span><span class="values">Node.js, Spring Boot, FastAPI, ASP.NET, REST APIs, JWT Authentication, Role-Based Access Control, WebSocket/STOMP</span></span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
+          <span class="skill-text"><span class="label">AI &amp; GenAI Engineering:</span><span class="values">LLM API Integration (OpenAI, Gemini), Prompt Engineering for Structured Output, Natural-Language-to-SQL Pipelines, LLM Output Validation &amp; Sanitization, Retrieval-Oriented Backend Design</span></span>
         </div>
         <div class="skill-row">
           <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg></span>
@@ -305,7 +312,7 @@
         </div>
         <div class="skill-row">
           <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
-          <span class="skill-text"><span class="label">Databases &amp; Data Tools:</span><span class="values">MySQL, Power BI, Tableau, Excel</span></span>
+          <span class="skill-text"><span class="label">Databases &amp; Data Tools:</span><span class="values">Relational Databases (MySQL), SQL Query Writing &amp; Optimization, Power BI, Tableau, Excel</span></span>
         </div>
         <div class="skill-row">
           <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V14M4 10V3M12 21V12M12 8V3M20 21V16M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></span>
@@ -313,7 +320,7 @@
         </div>
         <div class="skill-row">
           <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6v.5h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"/></svg></span>
-          <span class="skill-text"><span class="label">Core Concepts:</span><span class="values">Data Structures &amp; Algorithms, OOP, DBMS, SDLC, App Troubleshooting, Log Analysis, Agile Development</span></span>
+          <span class="skill-text"><span class="label">Core Concepts:</span><span class="values">Object-Oriented Programming, Data Structures &amp; Algorithms, DBMS, SDLC, App Troubleshooting, Log Analysis, Agile Development</span></span>
         </div>
       </div>
     </div>
@@ -331,12 +338,13 @@
       <div class="timeline reveal">
         <div class="entry">
           <div class="when">Jan 2026 — Jun 2026</div>
-          <h3>Full Stack Development Intern</h3>
-          <div class="org">Pentagon Space · Bengaluru</div>
+          <h3>Java Full-Stack Development Trainee — JFSD + GenAI</h3>
+          <div class="org">Pentagon Space (Software Training Institute) · Bengaluru</div>
           <ul>
-            <li>Completed an intensive, project-based full-stack training program, building Java/React applications with integrated Generative AI capabilities from system design through implementation</li>
-            <li>Practiced MySQL query optimization and indexing strategies across multiple hands-on projects, strengthening database performance and data retrieval efficiency</li>
-            <li>Designed and implemented RESTful APIs connecting React frontends to Java backend services, building end-to-end full-stack architecture skills through structured, applied coursework</li>
+            <li>Completed an intensive, industry-aligned Java Full-Stack Development (JFSD) program with integrated Generative AI modules, covering the full software lifecycle — requirements, system design, implementation, testing and deployment</li>
+            <li>Built multiple production-style capstone applications combining Java, Spring Boot, React and GenAI APIs under mentor-led code reviews, simulating the workflow of a real engineering team</li>
+            <li>Practiced MySQL query optimization and indexing strategies across hands-on projects, strengthening database performance and data retrieval efficiency</li>
+            <li>Designed and implemented RESTful APIs connecting React frontends to Java backend services, developing end-to-end full-stack architecture skills validated through structured project assessments</li>
           </ul>
         </div>
         <div class="entry">
@@ -371,9 +379,25 @@
           <span class="sec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span>
           <h2>Projects</h2>
         </div>
-        <p>Selected projects across backend and full-stack development.</p>
+        <p>Selected projects across backend, full-stack and GenAI-integrated development.</p>
       </div>
       <div class="case-list reveal">
+
+        <div class="case-card">
+          <span class="case-cat">Backend · GenAI</span>
+          <h3>NL-to-SQL Query Assistant</h3>
+          <p class="desc">A backend service that turns plain-English questions into safe, executable SQL — using an LLM to generate queries against a live database schema, with an independent validation layer that guarantees only read-only, whitelisted queries ever reach the database.</p>
+          <ul>
+            <li>FastAPI service that accepts natural-language questions and returns structured, validated query results from MySQL</li>
+            <li>Treats LLM-generated SQL as untrusted input: a custom validation layer built on <code>sqlglot</code> blocks write statements, multi-statement injection, and access to restricted schemas before execution</li>
+            <li>Defense-in-depth database access — a least-privilege, read-only MySQL user plus server-side query timeouts and row limits</li>
+            <li>Structured logging of every question, generated query and outcome for traceability; containerized with Docker Compose and covered by a pytest suite</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">OpenAI / Gemini API</span><span class="tag">SQLAlchemy</span><span class="tag">MySQL</span><span class="tag">sqlglot</span><span class="tag">Docker</span><span class="tag">pytest</span>
+          </div>
+          <a class="case-link" href="https://github.com/Hitha245/nl2sql-query-assistant" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
 
         <div class="case-card">
           <span class="case-cat">Full-Stack · Retail POS</span>
@@ -406,22 +430,6 @@
             <span class="tag">Java 17</span><span class="tag">Spring Boot 3</span><span class="tag">WebSocket / STOMP</span><span class="tag">MySQL</span><span class="tag">React + Vite</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span>
           </div>
           <a class="case-link" href="https://github.com/Hitha245/support-ticket-system" target="_blank" rel="noopener">View on GitHub →</a>
-        </div>
-
-        <div class="case-card">
-          <span class="case-cat">Full-Stack · Pet Care</span>
-          <h3>PetHub</h3>
-          <p class="desc">A centralized platform for pet care — bringing pet product shopping, vet appointments, and nearby veterinary services into one place, built as a Java web application.</p>
-          <ul>
-            <li>Browse and purchase pet-related products through the platform</li>
-            <li>Book appointments with veterinary doctors directly</li>
-            <li>Locate the nearest veterinary shops/clinics</li>
-            <li>Built with Java Servlets and JSP, using JDBC for data access and a MySQL backend</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">Java Servlets</span><span class="tag">JSP</span><span class="tag">JDBC</span><span class="tag">MySQL</span>
-          </div>
-          <a class="case-link" href="https://github.com/Hitha245/PetHub" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
 
       </div>
